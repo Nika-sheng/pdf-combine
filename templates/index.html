@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF Merge Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="decor decor-left"></div>
+        <div class="decor decor-right"></div>
+
+        <main class="panel">
+            <section class="hero">
+                <p class="eyebrow">Python + Web</p>
+                <h1>Merge multiple PDF files into one download</h1>
+                <p class="subtitle">
+                    Add files from your computer, drag them in, or paste copied PDF files with Ctrl + V.
+                    The merged PDF downloads to your local machine right away.
+                </p>
+            </section>
+
+            <section class="upload-area" id="dropZone" tabindex="0" aria-label="PDF upload area">
+                <input id="fileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+                <div class="upload-icon">PDF</div>
+                <h2>Drop PDF files here</h2>
+                <p>You can also click to choose files, or paste copied PDF files into this page.</p>
+                <div class="action-row">
+                    <button class="primary-btn" id="chooseButton" type="button">Choose PDF</button>
+                    <button class="ghost-btn" id="clearButton" type="button">Clear list</button>
+                </div>
+            </section>
+
+            <section class="list-section">
+                <div class="list-header">
+                    <div>
+                        <p class="list-title">Files to merge</p>
+                        <p class="list-hint">The list order is the final merge order.</p>
+                    </div>
+                    <div class="summary-box">
+                        <span id="fileCount">0 files</span>
+                        <span id="totalSize">0 KB</span>
+                    </div>
+                </div>
+
+                <ul class="file-list" id="fileList">
+                    <li class="empty-state">No PDF files added yet.</li>
+                </ul>
+            </section>
+
+            <section class="footer-actions">
+                <div class="status" id="statusBox">Ready. Add one or more PDF files to begin.</div>
+                <button class="merge-btn" id="mergeButton" type="button" disabled>Merge and download</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
